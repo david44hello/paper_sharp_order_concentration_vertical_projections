@@ -1,0 +1,605 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={Vertical Flatness Stops Space-Time Mass from Cramming into a Small Set of Times, at a Power Rate of Optimal Order},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,d}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\one}{\mathbf 1}
+
+\title[Sharp order of concentration exponents]{Vertical Flatness Stops Space-Time Mass from Cramming into a Small Set of Times, at~a~Power~Rate~of~Optimal~Order}
+\author{Dave Goel}
+\subjclass[2020]{Primary 28A75; Secondary 28A80, 60E15, 94A17}
+\keywords{parabolic uniform rectifiability, vertical projection, Jones beta numbers, strong geometric lemma, entropy, Gaussian smoothing, conditional covariance}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25672791}{December 27, 2026, 02:05 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/BXMMW.DNPHX}{mathpreprints.org/BXMMW.DNPHX}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+How much of the mass of a ball can a space-time measure place over a small set of times? Let the measure be Ahlfors--David regular in the parabolic metric with constant $A$, and let its squared mean distances to vertical planes satisfy a Carleson bound with constant $M$. This is parabolic uniform rectifiability in quantitative form. We prove that in a normalized ball of radius one the mass over a set $F$ of times is at most $CA|F|^{\theta}$ with $\theta=c/(1+A^2M)$, where $c,C>0$ depend only on the dimensions. For all large $A$ the order of this exponent is optimal: no power larger than $C/(1+A^2M)$ holds uniformly, already for compactly supported measures concentrated on countably many patches of vertical planes. The same is true for projections onto several coordinates under arbitrary fixed dilation weights at least one, including ordinary Euclidean scaling, with constants that also depend on the weights. The estimate follows from an entropy inequality for every probability on the ball with a density of finite entropy with respect to the measure. For its proof we smooth all coordinates at once and differentiate a conditional covariance. If the vertical planes have $k$ of the $d$ spatial dimensions, this produces the term $(d-k)\log r$ at smoothing scale $r$, which cancels in the comparison of entropies.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/BXMMW.DNPHX}{mathpreprints.org/BXMMW.DNPHX} and \href{https://github.com/david44hello/paper_sharp_order_concentration_vertical_projections/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-27, 02:05 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25672791}{doi:10.5281/zenodo.25672791} (latest \href{https://doi.org/10.5281/zenodo.25672790}{25672790}) \textperiodcentered{} \href{https://github.com/david44hello/paper_sharp_order_concentration_vertical_projections/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{Lean formalization forthcoming.}
+\setcounter{footnote}{2}
+
+\section{Introduction}
+
+An Ahlfors--David regular measure on a vertical plane in space-time is comparable to Lebesgue measure there, so a small set of times carries little of its mass. If one adds a spatial direction to the plane and replaces the time line by a suitable thin set of times, the product has the same dimension, but all its mass lies over a null set of times \cite[Theorem 7.1(A)]{hj}. A square estimate for the distances to vertical planes excludes such products. By \cite[Proposition 6.1]{projection} it even gives a power: the part of a unit ball that lies over a set $F$ of times has mass at most $C|F|^\theta$ for some $\theta>0$. We ask how large $\theta$ can be. The answer depends on two constants, one for the regularity of the measure and one for the square estimate, and we find the order of the best exponent in both of them jointly, for all large regularity constants.
+
+\subsection{Setting}
+Take $x\in\R^d$, $t\in\R^b$ with $d,b\ge1$, fix weights
+$\alpha_i\ge1$ for $1\le i\le b$, and use the distance
+\[
+ \rho((x,t),(y,u))=\max\{|x-y|,\max_i |t_i-u_i|^{1/\alpha_i}\}.
+\]
+All balls $B(p,r)$ are open. The parabolic case is $b=1$, $\alpha_1=2$. Write $\pi(x,t)=t$, $a=\sum_i\alpha_i$ and $s=k+a$, where
+$0\le k<d$ is an integer. A vertical plane is $P\times\R^b$ for an
+affine $k$-plane $P\subset\R^d$. Let $\mu$ be a positive Radon measure
+with support $E$ of diameter $D\in(0,\infty]$. Assume
+\begin{align}
+ l R^s\le\mu(B(p,R))&\le U R^s &&(p\in E,\ 0<R<D),\label{adr}\\
+ \int_{B(p,R)}\int_0^R\beta(q,r)^2\,\frac{dr}r\dd\mu(q)
+ &\le M R^s &&(p\in E,\ R>0),\label{S}
+\end{align}
+where, with the infimum over all affine $k$-planes $P\subset\R^d$,
+\[
+ \beta(p,r)^2=\inf_P r^{-s-2}
+ \int_{B(p,r)}\dist(x,P)^2\dd\mu(x,t).
+\]
+Here $0<l\le U<\infty$ and $M\ge0$. The numbers $\beta(p,r)$ are the vertical Jones numbers. In the parabolic case \eqref{S} is the strong geometric lemma, by which parabolic uniform rectifiability is defined. All implicit constants and the
+positive constants $c,c',C,A_0,C_0$ depend only on $d,b,k$ and the weights.
+The upper growth bound extends up to such a factor to arbitrary centers
+and radii by a covering. Notice that $M$ scales quadratically in the
+normalization of $\mu$. We write $|F|$ for the Lebesgue measure of a set $F\subset\R^b$ and $\pi_\#$ for the image of a measure under $\pi$.
+
+\subsection{Results}
+\begin{theorem}\label{main}
+Let $\mu$ satisfy \eqref{adr} and \eqref{S}.
+Normalize a ball in \eqref{adr} by translating $p$ to zero, dividing
+the spatial variables by $R$, the projected variables by $R^{\alpha_i}$
+respectively, and mass by $R^s$. Denote the resulting measure on the
+whole space again by $\mu$. Put $B=B(0,1)$.
+Then $\pi_\#(\mu|_B)$ has a density $w$ satisfying
+\[
+ \norm{w}_{L^{1+\varepsilon}(\R^b)}\le C U,\qquad
+ \varepsilon=\frac{c}{1+M/l^2}.
+\]
+In particular for every Borel $F\subset\R^b$,
+\begin{equation}\label{power}
+ \mu(B\cap\pi^{-1}F)\le C U |F|^{c'/(1+M/l^2)} .
+\end{equation}
+\end{theorem}
+
+\begin{theorem}\label{sharp}
+Set $U=A$ and $l=A^{-1}$. For $A\ge A_0\ge1$ and $M\ge0$
+consider the powers $\theta>0$ for which
+\[
+ \mu(B\cap\pi^{-1}F)\le C(A,M,\theta)\,|F|^{\theta}
+ \qquad\text{for every Borel }F\subset\R^b,
+\]
+with a finite prefactor $C(A,M,\theta)$ that is uniform over all measures $\mu$ satisfying \eqref{adr} and \eqref{S} and all their normalized
+balls. The supremum of these powers lies between
+$c/(1+A^2M)$ and $C/(1+A^2M)$. For $A^2M\ge C_0>0$ the
+supremum of $\varepsilon>0$ with uniformly bounded
+$L^{1+\varepsilon}$ norms of the densities of $\pi_\#(\mu|_B)$ also lies between these bounds. Both upper
+bounds are already forced by measures $\mu$ with compact support.
+\end{theorem}
+
+For $b=1,\alpha_1=2$, the metric
+$(|x-y|^4+16|t-u|^2)^{1/4}$ gives the same conclusions by fixed
+ball inclusions. In comparing \eqref{S} use the same enlarged radii
+in both integrals and the fact that distance to a vertical plane is
+unchanged. For a normalized projection at a radius comparable to a
+finite diameter, cover by boundedly many smaller balls. For
+$\alpha_i=1$ throughout, the estimate concerns Euclidean planes
+containing the prescribed projected directions.
+
+Theorem~\ref{main} follows from an entropy inequality that holds for every reweighting of the ball.
+Retain the normalization of Theorem~\ref{main}.
+For a probability $\nu=g\mu$ carried by $B$, write
+\[
+ H(\nu)=1+\int g\log(C_* U g)\dd\mu,
+\]
+where $C_*$ is a sufficiently large fixed geometric constant and
+$0\log 0=0$. Jensen's inequality gives $H(\nu)\ge1$.
+For probabilities $\sigma$ on a Euclidean space with finite second moment set
+$\Ent(\sigma)=\int w\log w$ if $\sigma$ has Lebesgue density $w$ and
+$+\infty$ if there is a nonzero singular part. The negative part is
+integrable since $z\log z\ge-|t|^2z-\exp(-1-|t|^2)$ for $z\ge0$.
+\begin{theorem}\label{entropy}
+If $H(\nu)<\infty$, then
+\[
+ \Ent(\pi_\#\nu)\le C(1+M/l^2)H(\nu).
+\]
+\end{theorem}
+
+\subsection{Earlier work and what is new}
+In the parabolic case, estimate \eqref{power} with an unspecified exponent is \cite[Proposition 6.1]{projection}. The proof there is already an entropy argument. It smooths in time, bounds the entropy production by the square sum of the discrepancies between $\mu$ and flat measures, and iterates on time intervals. The discrepancies are controlled by the linear tree estimate of Cao \cite[Lemma 3.1]{cao} in the form of \cite[Lemma 2.1 and (2.1)]{projection}. If one keeps the regularity constant $A$ fixed and follows the constants, that proof gives a power at least $c(A)/(1+M)$, together with higher integrability of the density and the corresponding entropy bounds.
+
+This paper goes farther in three ways. First, the dependence on both constants is explicit, and for $A\ge A_0$ it is of the right order. In terms of $M/l^2$ the exponent in Theorem~\ref{main} has a factor $c$ that does not depend on the ratio $U/l$. Second, Theorem~\ref{entropy} holds for every probability on the ball that has finite entropy with respect to $\mu$, for several projected coordinates, and for all fixed weights $\alpha_i\ge1$. Third, examples show that a larger order is impossible. We obtain the order of the best exponent and not its leading constant, and for small $A^2M$ we make no claim about the best gain of integrability.
+
+The proof uses only \eqref{adr} and \eqref{S} and no comparison with flat measures. We smooth all coordinates jointly. The derivative of a conditional covariance then controls the excess over $k$ in a scale-dependent count of spatial directions (Section~\ref{sec:gauss}), a martingale comparison passes from $\mu$ to the reweighted measure $\nu$ (Sections~\ref{sec:compare} and~\ref{sec:sum}), and duality replaces the iteration on intervals. The identities for Gaussian channels behind the first step go back to Guo, Shamai and Verd\'u \cite[Theorem 2]{gsv}. For the derivative of the mean square error see Guo, Wu, Shamai and Verd\'u \cite[Proposition 9]{gwsv} for scalar inputs, and Payar\'o and Palomar \cite[Theorem 2]{pp} for vector inputs. We include a derivation, because here the projected coordinates are observed as well, each with its own noise level.
+
+The examples in Section~\ref{sec:sharp} are stopped versions of the products of Hoffman and Jaye \cite[Theorem 7.1(A)]{hj} with one more spatial direction and a thin time factor. Cantor sets of times occur in such products in \cite[\S10.1]{cao} and \cite[\S7]{projection}, where the square estimate fails. Here a random stopping rule keeps the square estimate finite. The factor $A^2$ in the upper bound of Theorem~\ref{sharp} comes from dilution: when $\mu$ is multiplied by a constant of order $1/A$, the constant in \eqref{S} is divided by a multiple of $A^2$ and the obstruction to integrability stays the same. It does not come from the ratio of the two growth constants.
+
+\subsection{Deduction of the main estimate from the entropy inequality}
+\begin{proof}[Deduction of Theorem~\ref{main}]
+Write $L=C(1+M/l^2)\ge2$ for the multiplier. For bounded measurable
+$\phi$ on $[-1,1]^b$ use $g=\one_B e^{\phi\circ\pi/L}/Z$ with
+$Z=\int_B e^{\phi\circ\pi/L}\dd\mu$. Jensen's inequality gives
+$\int\phi\dd\pi_\#\nu\le\Ent(\pi_\#\nu)+\log\int_{[-1,1]^b}e^\phi$.
+After cancellation this yields
+\[
+ Z\le e C_* U\left(\int_{[-1,1]^b} e^\phi\right)^{1/L}.
+\]
+Taking $e^{\phi/L}$ to approximate bounded nonnegative tests gives the
+$L^{L/(L-1)}$ bound by duality. Lowering the exponent on the bounded box gives the
+stated density estimate. Put $x=M/l^2$. H\"older's inequality gives \eqref{power} with the exponent
+\[
+ \frac{\varepsilon}{1+\varepsilon}=\frac{c}{1+x+c}\ge\frac{c'}{1+x},\qquad c'=\frac{c}{1+c}.
+\]
+For $|F|\le1$ the smaller exponent is allowed, and for $|F|>1$ the bound $\mu(B)\le CU$ suffices.
+\end{proof}
+
+\section{Gaussian observations and a dimension deficit}\label{sec:gauss}
+
+Let $(X,T)$ have law $\nu$. For $0<r\le1$ observe
+\[
+ Z=(Y,V)=(X+rG,(T_i+r^{\alpha_i}G'_i)_{i=1}^b)
+\]
+with independent standard Gaussian noises, independent of $(X,T)$.
+Write $f$ for the density of $Z$, $u$ for the density of $V$, and
+$\nu_z$ for the conditional law given $Z=z$. Thus $\nu_z$ is obtained
+by multiplying $\nu$ by the noise density at $z-(x,t)$ and dividing
+by $f(z)$. Put
+\[
+ C_z=r^{-2}\Cov(X\mid Z=z),\quad
+ m(r)=\E\tr C_Z,\quad
+ e(r)=\E\big(2\tr C_Z-\tr(C_Z^2)-k\big)_+ .
+\]
+The mean squared error of the conditional mean is at most that of $Y$
+as an estimator of $X$, so $0\le m(r)\le d$.
+
+\begin{lemma}\label{gauss}
+If $H(\nu)<\infty$, then for $0<r_0<1$,
+\[
+ \Ent(\mathcal L(V_{r_0}))
+ \le C H(\nu)+\int_{r_0}^1 e(r)\,\frac{dr}r ,
+\]
+where the subscript indicates the noise scale and $\mathcal L$ denotes law.
+\end{lemma}
+\begin{proof}
+We include the Gaussian differentiation identities, related to the
+information and estimation formulas of \cite{gsv,gwsv,pp}. Write
+$D_r=r\partial_r$. Both $f$ and the spatial first-moment convolution
+$f b_z$, where $b_z=\E[X\mid Z=z]$, evolve under
+\[
+ D_r f=\mathcal L_r f,\qquad
+ \mathcal L_r=r^2\Delta_y+\sum_i\alpha_i r^{2\alpha_i}\partial_{v_i}^2.
+\]
+Throughout, on compact subintervals of $r>0$, compact support of the
+input gives Gaussian tails for these convolutions and their derivatives.
+The logarithms of the densities grow at most quadratically and derivatives
+of conditional means have at most polynomial growth, by differentiating
+the Gaussian weights inside the conditional expectation. These bounds
+justify the differentiations and integrations by parts below.
+
+Write $h$ for differential entropy, the negative of $\Ent$.
+Integrating by parts and applying Cauchy--Schwarz in $y$ to the
+$v_i$ terms yields
+\[
+ D_r(h(Z)-h(V))\ge r^2\int |\nabla_y\log f|^2 f
+ =d-m(r).
+\]
+Indeed $r\nabla_y\log f=-\E[G\mid Z]$ and the conditional covariance
+of $G$ is $C_Z$. Also $\nabla_y b_z=C_z$. Differentiating
+$\int |f b_z|^2/f$ using the two evolution equations gives
+\[
+ D_r\int |b_z|^2 f(z)\dd z
+ =-2\int \left(r^2\tr(C_z^2)+
+ \sum_i\alpha_i r^{2\alpha_i}|\partial_{v_i}b_z|^2\right)f(z)\dd z .
+\]
+Since $r^2m(r)=\E|X|^2-\int |b_z|^2 f(z)\dd z$, we obtain
+\[
+ \tfrac12 D_r m(r)\ge \E\tr(C_Z^2)-m(r),\qquad
+ m(r)\le k+e(r)+\tfrac12 D_r m(r).
+\]
+The last inequality uses $m=\E(2\tr C_Z-\tr(C_Z^2))
++\E\tr(C_Z^2)-m$. Integrating and using $h(Z)-h(V)\le h(Y)\le C$
+at $r=1$ by the second moment bound, we get
+\begin{equation}\label{conditional}
+ h(Z_{r_0})-h(V_{r_0})
+ \le (d-k)\log r_0+C+\int_{r_0}^1 e(r)\,\frac{dr}r .
+\end{equation}
+
+For comparison, convolve $\mu|_B$ with the same Gaussian at $r_0$,
+obtaining density $F$. Upper growth and summation over concentric
+annuli give $F\le C U r_0^{k-d}$, since the kernel has height
+$O(r_0^{-d-a})$ and decays at least as
+$C\exp(-c(\rho/r_0)^2)$ relative to that height.
+Jensen's inequality for $g\log g$ under the normalized kernel weights
+gives $\int f\log(f/F)\le\int g\log g\dd\mu$ at that scale.
+It follows that $h(Z_{r_0})\ge(d-k)\log r_0-C H(\nu)$.
+Subtract this bound in \eqref{conditional}.
+\end{proof}
+
+\begin{lemma}\label{simplex}
+Let $P_0,\ldots,P_{k+1}$ be conditionally independent with law $\nu_Z$
+given $Z$, and let $X_i$ denote their spatial coordinates. Then
+\[
+ e(r)\le C\,\E\left| \bigwedge_{i=1}^{k+1}
+              \frac{X_i-X_0}{r}\right|^2 .
+\]
+\end{lemma}
+\begin{proof}
+For a positive semidefinite matrix $C_z$ with decreasing eigenvalues
+$\lambda_i$, each $2\lambda_i-\lambda_i^2\le1$.
+If $\sum_i(2\lambda_i-\lambda_i^2)$ exceeds $k$, then, for $k>0$,
+$2(d-k+1)\lambda_k>1$ by bounding the first $k-1$ terms by one.
+The excess is at most $2\sum_{i>k}\lambda_i$ and hence is bounded
+by a dimensional multiple of the elementary symmetric polynomial
+of degree $k+1$ in the eigenvalues, also for $k=0$.
+The conditional expectation on the right is $(k+2)!$ times that
+polynomial. Indeed for each coordinate minor append a column of ones to
+the $k+2$ rows of selected coordinates of $X_i/r$. Its determinant,
+up to sign, equals the corresponding difference determinant.
+Expanding the square and using independence gives $(k+2)!$ times
+the determinant of the matrix of second moments of a row.
+Removing the constant coordinate by the Schur complement gives the
+covariance minor. Sum by Cauchy--Binet.
+\end{proof}
+
+\section{Comparing the reweighted measure to the original one}\label{sec:compare}
+
+Use finitely many nested grids. At integer generation $h\ge0$ a half-open box
+$Q$ has spatial sides $L=2^{-h}$ and projected sides
+$2^{-\lfloor\alpha_i h\rfloor}$. Translate the entire grid in each
+coordinate independently by $0,1/3$ or $2/3$. At every generation
+these shifts modulo the corresponding side length are equally spaced.
+Consequently any point lies in some box with coordinate margins at
+least one fourth of the side lengths. All boxes have diameter $\le C L$.
+
+Fix a grid, write $g_h$ for the $\mu$-average of $g$ on boxes of
+generation $h$ (zero on null boxes), and put
+\[
+ D_h=\int(\sqrt{g_{h+1}}-\sqrt{g_h})^2\dd\mu,\qquad
+ \mathcal M g=\sup_{h\ge0}g_h.
+\]
+The union of the generation-zero boxes meeting $B$ has mass $\le CU$.
+For $C_*$ large enough,
+\begin{equation}\label{mart}
+ \sum_{h\ge0}D_h+\int\mathcal M g\dd\mu\le C H(\nu).
+\end{equation}
+For the first term use
+$(\sqrt v-1)^2\le v\log v-v+1$ on each parent with $v=g_{h+1}/g_h$
+when $g_h>0$. The entropy increments telescope, with the initial
+entropy bounded below by $-\log(CU)$.
+For the second term integrate
+$\mu\{\mathcal M g>t\}\le(2/t)\int_{g>t/2}g\dd\mu$
+above $1/(C_*U)$, using disjoint maximal boxes.
+The negative part of $\int g\log(C_*Ug)\dd\mu$ is bounded by a
+geometric constant from the mass bound.
+
+\begin{lemma}\label{local}
+If $Q$ has generation $h$, and $\psi\ge0$ has supremum at most $\eta$
+and $\rho$-Lipschitz constant at most $1/L$ on $Q$, then
+\[
+ \int_Q\psi^2\dd\nu
+ \le 2\frac{\nu(Q)}{\mu(Q)}\int_Q\psi^2\dd\mu
+ +C\eta\sum_{j\ge0}2^{-j/2}\int_Q
+     (\sqrt{g_{h+j+1}}-\sqrt{g_{h+j}})^2\dd\mu
+\]
+for $\mu(Q)>0$.
+\end{lemma}
+\begin{proof}
+Compare the $L^2(\mu|_Q)$ norms of $\psi\sqrt{g_{i+1}}$ and
+$\psi\sqrt{g_i}$ for $i=h+j$. On each generation-$i$ subbox $J$
+the integral of $g_{i+1}-g_i$ is zero. Subtract $(\inf_J\psi)^2$
+from $\psi^2$ in the difference of the squares of the norms. The
+remaining factor is bounded by $2\psi\min(\eta,C2^{-j})$.
+Factor the density difference into the difference and sum of square
+roots, apply Cauchy--Schwarz and divide by the sum of the norms
+when nonzero. Thus the norm difference in absolute value is at most
+\[
+ C\sqrt{\eta}\,2^{-j/2}
+ \norm{\sqrt{g_{i+1}}-\sqrt{g_i}}_{L^2(\mu|_Q)}.
+\]
+Sum and use weighted Cauchy--Schwarz. The squared norms converge to
+$\int_Q\psi^2\dd\nu$ by averaging $\psi^2$ on shrinking boxes.
+\end{proof}
+
+\section{Summing the errors}\label{sec:sum}
+
+Call $Q$ eligible if $E$ meets its interior portion $Q^*$ with margins
+at least one eighth of every side. For such a box of spatial side $L$
+put
+\[
+ B_Q=L^{-s-2}\inf_P\int_Q\dist(x,P)^2\dd\mu(x,t).
+\]
+Choose a minimizing plane $P_Q$ through the spatial barycenter by
+compactness of the Grassmannian. By \eqref{adr} and the normalization
+$D>1$, $\mu(Q)\ge c l L^s$. We claim
+\begin{equation}\label{pack}
+ \sum_{Q\ {\rm eligible}} B_Q\,\nu(Q)
+ \le C(M/l)H(\nu)
+\end{equation}
+in each grid. Indeed $B_Q\le C\beta(q,r)^2$ for all $q\in Q\cap E$
+and $K L\le r\le 2K L$, for a fixed sufficiently large $K$.
+Integrating over these radii and points, then summing inside an eligible
+box $S$, gives
+\[
+ \sum_{Q\subseteq S\ {\rm eligible}} B_Q\mu(Q)
+ \le C M L_S^s\le C(M/l)\mu(S).
+\]
+Here the radius ranges have bounded overlap along each chain and
+\eqref{S} is applied in a fixed enlargement of $S$ centered on $E$.
+For $t>0$ take maximal eligible $S$ with $\nu(S)>t\mu(S)$.
+They are disjoint and lie in $\{\mathcal M g>t\}$. Integrate the
+preceding bound over $t$ and use \eqref{mart}.
+
+\begin{proof}[Proof of Theorem~\ref{entropy}]
+We show
+\begin{equation}\label{goal}
+ \int_0^1 e(r)\,\frac{dr}r\le C(1+M/l^2)H(\nu).
+\end{equation}
+In Lemma~\ref{simplex} partition the samples by the standardized Euclidean noise length
+\[
+ m-1\le \max_{0\le i\le k+1}|P_i-Z|_r < m,\qquad m=1,2,\ldots.
+\]
+Here $|(x,t)|_r^2=|x|^2/r^2+\sum_j |t_j|^2/r^{2\alpha_j}$.
+Denote the indicated event by $A_m$ and the squared exterior product
+by $W$. On $A_m$, $W\le C m^{2k+2}$. Each pair $(P_i,Z)$ has the
+law of the input and its noisy observation. Thus $\Pr(A_m)\le
+C e^{-c_0 m^2}$ by the union bound. The range $32mr>1$ contributes
+at most $C m^{2k+2}e^{-c_0 m^2}\log(32m)$ at fixed $m$ after
+integration.
+
+For $32mr\le1$, take the unique dyadic side length
+$32mr\le L<64mr$. Cover the possible $Z$ by the boxes $Q$ of that
+generation in the finitely many grids, using for $Z$ only the portion
+$Q^\circ$ with margins at least one fourth of each side. On $A_m$
+all samples then belong to $Q^*$ and $Q$ is eligible. In fact
+\begin{equation}\label{tail}
+ \Pr(A_m,\ Z\in Q^\circ)\le C e^{-c_0m^2}\nu(Q).
+\end{equation}
+For some sample $P_i\in Q$ we have $|P_i-Z|_r\ge m-1$, so the same union bound applies with the input restricted
+to $Q$.
+
+Write $p=(x,t)$ and $d_Q(p)=\dist(x,P_Q)/L$, and put
+$D_Q=\sup_{E\cap Q^*} d_Q\le C$. On this event,
+\begin{equation}\label{volume}
+ W\le C m^{2k+2}\sum_{i=0}^{k+1}d_Q(P_i)^2 .
+\end{equation}
+Indeed projecting the differences onto the direction of $P_Q$
+makes their exterior product zero. Telescope one vector at a time,
+bounding all other differences in units of $r$ by $2m$.
+Set $\eta_m=e^{-c_1m^2}$ with $0<c_1<c_0/(2s)$.
+
+If $D_Q>\eta_m$, the lower growth bound on a ball inside $Q$ of
+radius $c D_Q L$ around a point in $E\cap Q^*$ where
+$d_Q\ge D_Q/2$ gives
+$B_Q\ge c l D_Q^{s+2}$. The constant in the radius can be fixed
+since $D_Q\le C$. By \eqref{tail} and \eqref{volume},
+\[
+ \E[W\one_{A_m}\one_{\{Z\in Q^\circ\}}]
+ \le C m^{2k+2} e^{-c_0 m^2/2}\nu(Q) B_Q/l .
+\]
+
+If $D_Q\le\eta_m$, put $\psi=\min(d_Q,\eta_m)$.
+The grid of $Q$ was chosen for the observation $Z$.
+For each term in \eqref{volume} we now cover the sample $P_i$ separately by boxes
+$J$ with a second choice of translated grid, at side length
+$\delta=2^{-h'}$ with $c_*r\le\delta<2c_*r$. Fix $c_*$ small enough
+that $|p-q|_r\le1$ for $p,q\in J$ and that $J\subset Q$ whenever $J$ meets $Q^*$.
+Only boxes $J$ that meet $Q^*$ are used. Require $P_i\in J^*$. Since $P_i\in E$,
+these $J$ are eligible. In \eqref{gain} below the condition $P_i\in J^*$ is enlarged to $P_i\in J$.
+For $\nu(J)>0$ set
+\[
+ \gamma_J=\min\{1,C e^{-c_2m^2}\nu(Q)/\nu(J)\}.
+\]
+We claim
+\begin{equation}\label{gain}
+ \E[\psi(P_i)^2\one_{A_m}\one_{\{Z\in Q^\circ,\ P_i\in J\}}]
+ \le \gamma_J\int_J\psi^2\dd\nu .
+\end{equation}
+In fact, condition on $P_i=p\in J$. If $|p-Z|_r\ge m/4$ the
+Gaussian tail bound suffices since $\nu(Q)\ge\nu(J)$. Otherwise,
+for $m\ge4$, some other sample in $Q$ must have standardized distance
+at least $m-1$. Conditional on $Z=z$ and $P_i=p$, each other sample
+has law $\nu_z$. The probability for one such sample is at most
+\[
+ \frac{e^{-(m-1)^2/2}\nu(Q)}
+      {e^{-(m/4+1)^2/2}\nu(J)} .
+\]
+This follows by restricting the normalizing integral to $J$. The gain is exponential in $m^2$, since
+\[
+ (m-1)^2-\Big(\frac m4+1\Big)^2=\frac{5m}4\Big(\frac{3m}4-2\Big)\ge\frac{5m^2}{16}\qquad(m\ge4).
+\]
+A union
+bound proves \eqref{gain}, taking $C$ large for bounded $m$.
+
+In Lemma~\ref{local} on $J$, $\psi$ has Lipschitz constant at most
+$1/L\le1/\delta$. For the first term we have
+\[
+ \gamma_J\frac{\nu(J)}{\mu(J)}
+ \le C e^{-c_2m^2}\frac{\nu(Q)}{l r^s}.
+\]
+Sum over $J$ and use $\int_Q\psi^2\dd\mu\le L^s B_Q$. This gives
+at most $C m^s e^{-c_2m^2}\nu(Q)B_Q/l$.
+For the second term discard $\gamma_J$ and keep $\eta_m$.
+At fixed $m,r$ the multiplicity in the two grids is bounded since
+$J\subset Q$ and we use one generation of each. Summing also over $Q$,
+and combining with the large $D_Q$ case, gives
+\[
+ \E[W\one_{A_m}]
+ \le C e^{-c_3m^2}
+ \sum_{\text{grids}}\left(
+ \frac1l \sum_{Q\ {\rm eligible},\,L_Q=L} B_Q\nu(Q)
+ +\sum_{j\ge0} 2^{-j/2}D_{h'+j}\right)
+\]
+for some $c_3>0$, absorbing polynomial factors by reducing the
+exponential rate. The $D_i$ here are computed in the respective grids.
+Each fixed $L$, and also each fixed $h'$, occurs on an interval of
+$dr/r$ measure at most $\log 2$. Apply \eqref{pack} and \eqref{mart}
+and sum over $m$ to obtain \eqref{goal}.
+
+Finally apply Lemma~\ref{gauss} and let $r_0$ decrease to zero.
+Relative entropy against the standard Gaussian probability on $\R^b$
+is lower semicontinuous under weak convergence, by its variational
+formula as the supremum of $\int\phi\dd\sigma-\log\int e^\phi\dd\gamma$
+over bounded continuous $\phi$ for reference probability $\gamma$.
+The second moments converge here, giving the same lower
+semicontinuity for $\Ent$. This proves Theorem~\ref{entropy}.
+\end{proof}
+
+\section{Stopped products and sharpness}\label{sec:sharp}
+
+\begin{proof}[Proof of Theorem~\ref{sharp}]
+We construct a probability $\mu_N$ for each integer $N\ge2$ with
+regularity constants bounded above and away from zero independently
+of $N$, square bound $C N$, and no power above $1/N$.
+Use spatial coordinates $(y,x)$ in $[0,1]^k\times[0,1]$, setting the
+other spatial coordinates to zero. The $y$ variables and
+$t_2,\ldots,t_b$ are independent uniform variables on their unit cubes,
+independent also of the following construction of $(x,t_1)$.
+
+At level $h\ge1$, subdivide the current dyadic interval of $x$ in two
+and the current interval of $t_1$ into
+$B_h=2^{\lfloor\alpha_1 h\rfloor-\lfloor\alpha_1(h-1)\rfloor}$
+equal children numbered from zero. Choose a fair binary digit for $x$
+and, independently, one of the even numbered children for $t_1$ with
+equal probabilities. The choices are fresh at each level. At levels
+divisible by $N$, stop if the current $x$ digit is zero. On stopping,
+set $x$ equal to the midpoint of its interval and take $t_1$ uniform
+on its current interval. With probability one the stopping depth $\tau$
+is finite. Thus the measure is carried on countably many vertical
+patches. Its compact support includes limit points.
+
+At level $h$ split all free spatial coordinates dyadically and
+the free projected ones at lengths $2^{-\lfloor\alpha_i h\rfloor}$.
+After stopping, keep the fixed $x$ and subdivide in $t_1$ without
+restriction. Every resulting cell has probability
+\[
+ 2^{-kh-\sum_i\lfloor\alpha_i h\rfloor}\asymp 2^{-sh},
+\]
+since at an active step there are $2(B_h/2)=B_h$ joint choices.
+Cells have diameter at most $C 2^{-h}$ and their closures cover the
+support. A ball of radius $\le 2^{-h}$ meets a bounded number of
+cells. Indeed only a bounded number of projected intervals and free
+spatial intervals are possible at that level. For a fixed projected
+word the possible $x$ prefixes, recording a stopped prefix only to its
+stopping depth, are prefix-free. The corresponding intervals have
+disjoint interiors and length at least $2^{-h}$. Endpoints of projected
+intervals can be counted in both neighbors. This proves upper growth,
+and a complete cell of sufficiently small comparable size at the
+center gives lower growth. The support diameter is bounded above and
+below by positive geometric constants.
+
+For a point stopped at depth $\tau$, all support at distance strictly less than
+$2^{-\tau}/2$ lies in its vertical plane. Other points of the support can occur at distance exactly $2^{-\tau}/2$, but not in an open ball of radius at most $2^{-\tau}/2$ around the given point. A different active time choice
+at or before $\tau$ leaves a gap of at least
+$2^{-\lfloor\alpha_1 \tau\rfloor}$ in the first projected coordinate.
+Otherwise a different $x$ history is outside the stopped interval
+and hence at least half its width from the midpoint.
+These separations persist under closure. Since $\beta^2\le C$ by
+upper growth, for $2^{-h-1}<R\le2^{-h}$, $h\ge0$, almost surely
+\[
+ \int_0^R\beta(q,r)^2\,\frac{dr}r\le C(1+(\tau-h)_+).
+\]
+In any level-$h$ cell the conditional expectation of $(\tau-h)_+$ is
+at most $2N$ by the geometric waiting time. Sum over cells meeting
+the ball to get \eqref{S} with $M=C N$. For $R>1$ use the root
+and the bound $C\log R$ for the additional integral.
+
+Let $F_j$ consist of times in the unit cube with even first-coordinate
+digits through level $Nj$. Its volume is $2^{-Nj}$.
+The mass surviving $j$ blocks is $2^{-j}$ and projects into $F_j$.
+A finite cover of the support by balls of a fixed admissible radius
+therefore precludes every power $>1/N$. More precisely, the mass
+stopping at block $j$ has density $2^{(N-1)j}$ on $F_j$ after
+projection, by the independence of the two choices. The whole
+projected density cannot belong to $L^{N/(N-1)}$ since the integrals
+of this power over $F_j$ are at least one, although $|F_j|\to0$.
+A finite ball cover again transfers the obstruction to ball densities.
+
+Dilute $\mu_N$ by the factor $C_1/A$, with $C_1$ fixed to ensure
+the lower bound in \eqref{adr}. For $A\ge A_0$ the upper bound also
+holds. This multiplies the cost in \eqref{S} by $C_1^2/A^2$ without
+changing any integrability obstruction. Take
+$N=\lfloor c_4 A^2 M\rfloor$ for a sufficiently small fixed $c_4$
+when $A^2M$ is large. For bounded $A^2M$, use a compact unit box in a vertical plane
+with product Lebesgue measure. Its square cost is zero, and an interior
+ball has projected density bounded below on an open box. This precludes
+powers above one.
+The other direction follows from Theorem~\ref{main}.
+\end{proof}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{cao}
+M. Cao, \emph{The David--Semmes problem in the Heisenberg group},
+\href{https://arxiv.org/abs/2612.21895v1}{arXiv:2612.21895v1}, 2026.
+\bibitem{projection}
+D. Goel, \emph{Two singular integrals together characterize parabolic
+uniform rectifiability in every codimension}, version 1, 2026,
+\href{https://doi.org/10.5281/zenodo.25646288}{doi:10.5281/zenodo.25646288}.
+\bibitem{gsv}
+D. Guo, S. Shamai and S. Verd\'u,
+\emph{Mutual information and minimum mean-square error in Gaussian channels},
+IEEE Trans. Inform. Theory \textbf{51} (2005), no.~4, 1261--1282,
+\href{https://doi.org/10.1109/TIT.2005.844072}{doi:10.1109/TIT.2005.844072}.
+\bibitem{gwsv}
+D. Guo, Y. Wu, S. Shamai and S. Verd\'u,
+\emph{Estimation in Gaussian noise: properties of the minimum mean-square error},
+IEEE Trans. Inform. Theory \textbf{57} (2011), no.~4, 2371--2385,
+\href{https://doi.org/10.1109/TIT.2011.2111010}{doi:10.1109/TIT.2011.2111010}.
+\bibitem{hj}
+J. Hoffman and B. Jaye, \emph{On singular integrals and quantitative
+rectifiability in parabolic space and the Heisenberg group},
+\href{https://arxiv.org/abs/2510.26934v4}{arXiv:2510.26934v4}, 2026.
+\bibitem{pp}
+M. Payar\'o and D. P. Palomar, \emph{Hessian and concavity of mutual information, differential entropy, and entropy power in linear vector Gaussian channels},
+\href{https://arxiv.org/abs/0903.1945v1}{arXiv:0903.1945v1}, 2009.
+\end{thebibliography}
+\end{document}
