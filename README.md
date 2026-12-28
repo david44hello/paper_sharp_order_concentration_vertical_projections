@@ -1,9 +1,9 @@
 # Vertical Flatness Stops Space-Time Mass from Cramming into a Small Set of Times, at a Power Rate of Optimal Order
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v1` (2026-12-27)  
+**Version:** `v2` (2026-12-28)  
 **Permanent record:** https://mathpreprints.org/BXMMW.DNPHX  
-**Preprint (Zenodo, v1):** https://doi.org/10.5281/zenodo.25672791  
+**Preprint (Zenodo, v2):** https://doi.org/10.5281/zenodo.25702769  
 **All versions (Zenodo):** https://doi.org/10.5281/zenodo.25672790
 
 ## Abstract
@@ -24,11 +24,13 @@ Blog and proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_sharp_
 
 ## Contents
 
-- `paper/sharp_order_concentration_vertical_projections_v1.pdf`: the paper (v1, 9 pages).
-- `paper/sharp_order_concentration_vertical_projections_v1.tex`: its LaTeX source.
+- `paper/sharp_order_concentration_vertical_projections_v2.pdf`: the paper (v2, 9 pages).
+- `paper/sharp_order_concentration_vertical_projections_v2.tex`: its LaTeX source.
 - `lean/`: the Lean 4 formalization.
 - `LICENSE`, `NOTICE`: rights and notice for the Lean files and documentation.
 - `SHA256SUMS`: checksums of the files.
+
+Earlier versions remain available at their tags.
 
 ## License
 
