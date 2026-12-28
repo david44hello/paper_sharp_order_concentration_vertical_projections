@@ -1,0 +1,97 @@
+version: v0.4
+project:
+  name: "Sharp concentration exponents for projections under a vertical square estimate"
+  description: >-
+    Theorems 1.1, 1.2 and 1.3 of version 1. Take d, b ≥ 1, 0 ≤ k < d and fixed weights αᵢ ≥ 1. Use the maximum of Euclidean spatial distance and the b quantities |Δtᵢ|^(1/αᵢ). Put s = k + Σᵢ αᵢ. For a locally finite Borel measure of support diameter D > 0, possibly infinite, require growth between l R^s and U R^s with 0 < l ≤ U for 0 < R < D, and the vertical square bound M R^s with M ≥ 0 for all R > 0, at all support centers. The square integral uses dμ(q) on B(p,R) and dr/r on 0 < r < R. Its integrand is r^(-s-2) times the infimum, over affine spatial k-planes P, of the integral of dist(x,P)² against μ on B(q,r). In an open ball centered on the support with 0 < R < D, subtract the center and divide space by R, each projected coordinate by R^αᵢ and mass by R^s. Call the resulting measure σ.
+    Projection densities and Borel concentration satisfy Theorem 1.1.
+    In Theorem 1.2, set l = 1/A and U = A. For all sufficiently large A and all M ≥ 0,
+    the supremum of the positive uniform concentration powers has order 1/(1 + A²M).
+    The supremum of the positive uniform gains in the density exponent has the same
+    order when A²M is sufficiently large.
+    Theorem 1.3 controls entropy for every probability reweighting of finite entropy cost.
+  authors: [Dave Goel]
+  license: CC-BY-NC-SA-4.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.CA, math.MG]
+  msc2020: [28A75, 28A80, 60E15, 94A17]
+sources:
+- title: "Vertical Flatness Stops Space-Time Mass from Cramming into a Small Set of Times, at a Power Rate of Optimal Order"
+  authors: [Dave Goel]
+  id: "10.5281/zenodo.25672790"
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25672790
+  relationship: formalizes
+  note: "Theorem numbers follow version 1, https://doi.org/10.5281/zenodo.25672791"
+related_formalizations: []
+prover:
+  name: Lean
+  version: v4.37.1
+dependencies:
+- name: mathlib
+  version: v4.37.1
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: "Sharp concentration exponents for weighted coordinate projections"
+  abstract: >-
+    We prove a quantitative entropy estimate for projections of probability reweightings
+    of regular measures satisfying a vertical square estimate. We deduce density and
+    concentration bounds and construct compact measures showing the optimal order of
+    the exponents.
+status:
+  scope: >-
+    All three main theorems for the stated maximum metric. No external hypotheses beyond
+    the printed assumptions. The separate observation on the alternative parabolic metric
+    is outside the comparison.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Gemini, ChatGPT]
+    tool_setup: "Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    Restriction to the original growth ball precedes rescaling. The proof identifies this
+    measure with the restriction after rescaling. Finite entropy is expressed using a
+    measurable Lebesgue density and integrability of its entropy integrand. The compact
+    witnesses carry all mass on countably many vertical planes. No containment of all
+    support limit points in those planes is required.
+alignment:
+  statements:
+  - source: "Theorem 1.1"
+    lean: Vertical.Geometry.main
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Take d, b ≥ 1, 0 ≤ k < d and fixed weights αᵢ ≥ 1. Use the maximum of Euclidean spatial distance and the b quantities |Δtᵢ|^(1/αᵢ). Put s = k + Σᵢ αᵢ. For a locally finite Borel measure of support diameter D > 0, possibly infinite, require growth between l R^s and U R^s with 0 < l ≤ U for 0 < R < D, and the vertical square bound M R^s with M ≥ 0 for all R > 0, at all support centers. The square integral uses dμ(q) on B(p,R) and dr/r on 0 < r < R. Its integrand is r^(-s-2) times the infimum, over affine spatial k-planes P, of the integral of dist(x,P)² against μ on B(q,r). In an open ball centered on the support with 0 < R < D, subtract the center and divide space by R, each projected coordinate by R^αᵢ and mass by R^s. Call the resulting measure σ. The normalized projection has a Lebesgue density with L^(1 + c/(1 + M/l²)) norm at most C U. The mass over every Borel set F is at most C U times |F|^(c′/(1 + M/l²)). The positive constants depend only on d, b, k and the weights.
+  - source: "Theorem 1.2"
+    lean: Vertical.Geometry.sharp
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Take d, b ≥ 1, 0 ≤ k < d and fixed weights αᵢ ≥ 1. Use the maximum of Euclidean spatial distance and the b quantities |Δtᵢ|^(1/αᵢ). Put s = k + Σᵢ αᵢ. For a locally finite Borel measure of support diameter D > 0, possibly infinite, require growth between l R^s and U R^s with 0 < l ≤ U for 0 < R < D, and the vertical square bound M R^s with M ≥ 0 for all R > 0, at all support centers. The square integral uses dμ(q) on B(p,R) and dr/r on 0 < r < R. Its integrand is r^(-s-2) times the infimum, over affine spatial k-planes P, of the integral of dist(x,P)² against μ on B(q,r). In an open ball centered on the support with 0 < R < D, subtract the center and divide space by R, each projected coordinate by R^αᵢ and mass by R^s. Call the resulting measure σ. Set U = A and l = 1/A. For all sufficiently large A and all M ≥ 0, the supremum of the positive concentration powers is comparable to 1/(1 + A²M). The same holds for positive gains in the density exponent when A²M is sufficiently large. For either supremum a single finite positive bound must work for every such measure and normalized ball at the given parameters and exponent. Compact examples carried by countably many vertical plane patches force both upper bounds. The comparison factors and thresholds depend only on d, b, k and the weights.
+  - source: "Theorem 1.3"
+    lean: Vertical.Geometry.entropy
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Take d, b ≥ 1, 0 ≤ k < d and fixed weights αᵢ ≥ 1. Use the maximum of Euclidean spatial distance and the b quantities |Δtᵢ|^(1/αᵢ). Put s = k + Σᵢ αᵢ. For a locally finite Borel measure of support diameter D > 0, possibly infinite, require growth between l R^s and U R^s with 0 < l ≤ U for 0 < R < D, and the vertical square bound M R^s with M ≥ 0 for all R > 0, at all support centers. The square integral uses dμ(q) on B(p,R) and dr/r on 0 < r < R. Its integrand is r^(-s-2) times the infimum, over affine spatial k-planes P, of the integral of dist(x,P)² against μ on B(q,r). In an open ball centered on the support with 0 < R < D, subtract the center and divide space by R, each projected coordinate by R^αᵢ and mass by R^s. Call the resulting measure σ. For each nonnegative measurable g with ∫ g dσ = 1 and finite H = 1 + ∫ g log(K U g) dσ, the projected probability has a Lebesgue density w with w log w integrable and ∫ w log w ≤ C (1 + M/l²) H. The constants K ≥ 1 and C > 0 depend only on d, b, k and the weights.
+review:
+  status: machine-checked
+  reviewers: []
+  notes: "Lean's kernel and lake comparator checked the proofs."
